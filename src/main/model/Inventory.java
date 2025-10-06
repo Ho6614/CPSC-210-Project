@@ -31,7 +31,6 @@ public class Inventory {
         boolean exist = existCheck(name, size, color);
         if(exist){
             addStock(name,size,color, quantity);
-            shoes.add(new Shoe(name, size, color, quantity, location, exist));
         }else{
             shoes.add(new Shoe(name,size,color,quantity,location,false));
         }
@@ -46,6 +45,27 @@ public class Inventory {
             if(shoe.isSoldOut() && shoe.getShoeQuantity() > 0){
                 shoe.setSoldOut(false);
             }
+        }
+    }
+    //MODIFIES : this
+    //EFFECTS : removes the shoe from the list if it is sold out.
+    public void removeShoe(String name, int size, String color, int quantity, String location){
+        for (Shoe shoe : shoes) {
+            if(shoe.getShoeQuantity()-quantity>0){
+                removeStock(name, size, color, quantity);
+            } else if (shoe.getShoeQuantity()-quantity == 0) {
+                shoe.setSoldOut(true);
+            } else {
+                //stub Exception for negative stocks
+            }
+        }
+    }
+    //MODIFIES : this
+    //EFFECTS : removes the quantity of the given shoe with given quantity
+    // and set isSoldOut to true if it is sold out.
+    public void removeStock(String name,int size, String color, int quantity){
+        for (Shoe shoe : shoes) {
+            shoe.setQuantity(shoe.getShoeQuantity()-quantity);
         }
     }
 }
