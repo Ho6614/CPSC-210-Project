@@ -1,5 +1,29 @@
 package model;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ShoeTest {
+    private Shoe shoe;
 
+    public void setUp() {
+        shoe = new Shoe("Jordan",270,"Black",3,"Aisle 3",false);
+    }
+
+    @Test
+    public void testConstructor(){
+        assertEquals("Jordan",shoe.getShoeName());
+        assertEquals(270,shoe.getShoeSize());
+        assertEquals("Black",shoe.getShoeColor());
+        assertEquals(3,shoe.getShoeQuantity());
+        assertEquals("Aisle 3",shoe.getShoeLocation());
+        assertFalse(shoe.isSoldOut());
+    }
+
+    @Test
+    public void testMarkSoldOut(){
+        shoe.markSoldOut();
+        assertEquals(0,shoe.getShoeQuantity());
+        assertTrue(shoe.isSoldOut());
+    }
 }
