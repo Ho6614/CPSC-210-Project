@@ -13,12 +13,14 @@ public class Inventory {
     public Inventory(){
         // stub
     }
+
     //REQUIRES : name and color are non-empty strings and size > 0
     //EFFECTS : returns true that matches name, size, and color
     // if it exists in the inventory. otherwise, return false
     public boolean existCheck(String name,int size, String color){
         return false;
     }
+
     //REQUIRES : name, color, location are non-empty strings and size and quantity > 0
     //MODIFIES : this
     //EFFECTS : adds a new shoe to the inventory if existCheck returns false
@@ -26,6 +28,7 @@ public class Inventory {
     public void addShoe(String name, int size, String color, int quantity, String location){
         // stub
     }
+
     //REQUIRES : name and color are non-empty strings and size and quantity > 0
     //MODIFIES : this
     //EFFECTS : increases the quantity of the given shoe with given quantity
@@ -33,6 +36,7 @@ public class Inventory {
     public void addStock(String name, int size, String color, int quantity){
         // stub
     }
+
     //REQUIRES : name, color and location are non-empty strings and size and quantity > 0
     //MODIFIES : this
     //EFFECTS : if quantity reaches 0, marks the shoe as sold out and remove from the list
@@ -40,23 +44,27 @@ public class Inventory {
     public void removeShoe(String name, int size, String color, int quantity, String location){
         // stub
     }
+
     //REQUIRES : name and color are non-empty strings and size and quantity > 0
     //MODIFIES : this
     //EFFECTS : removes the quantity of the given shoe with given quantity and if quantity reaches 0, call removeShoe
     public void removeStock(String name,int size, String color, int quantity){
         // stub
     }
+
     //REQUIRES : category is a valid category name
     //MODIFIES : this
     //EFFECTS : remove all shoes that don't match with selected category
     public void filterByCategory(String category){
         // stub
     }
+
     //REQUIRES : location is non-empty string
     //EFFECTS : returns all shoes that in given location
     public List<Shoe> searchByLocation(String location){
         return null;
     }
+    
     //EFFECTS : returns all shoes that in inventory
     public List<Shoe> getAllShoes(){
         return null;

@@ -19,6 +19,7 @@ public class Shoe {
     public void setQuantity(int quantity){
         // stub
     }
+
     public void setSoldOut(boolean soldOut){
         // stub
     }
@@ -26,21 +27,27 @@ public class Shoe {
     public String getShoeName(){
         return null;
     }
+
     public int getShoeSize(){
         return 0;
     }
+
     public String getShoeColor(){
         return null;
     }
+
     public int getShoeQuantity(){
         return 0;
     }
+
     public String getShoeLoaction(){
         return null;
     }
+
     public boolean isSoldOut(){
         return false;
     }
+    
     // MODIFIES : this
     // EFFECTS : marks shoe as sold out and set its quantity to 0
     public void markSoldOut(){
