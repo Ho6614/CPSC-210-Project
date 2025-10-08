@@ -3,7 +3,7 @@ import java.util.List;
 
 public class Category {
     private String name;
-    private List<String> category;
+    private List<String> shoes;
 
     public Category(String name){
         // stub
@@ -24,5 +24,9 @@ public class Category {
     //EFFECTS : returns the name of category
     public String getName(){
         return null;
+    }
+    
+    public int getSize() {
+        return 0;
     }
 }

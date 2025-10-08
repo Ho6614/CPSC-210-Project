@@ -8,6 +8,7 @@ import model.Shoe;
 // Shoes can be filtered by category and searched by location
 public class Inventory {
     private List<Shoe> shoes;
+    private List<Category> categories;
 
     //EFFECTS : Initializes an empty inventory
     public Inventory(){
@@ -68,5 +69,18 @@ public class Inventory {
     //EFFECTS : returns all shoes that in inventory
     public List<Shoe> getAllShoes(){
         return null;
+    }
+
+    //REQUIRES : name is non-empty string
+    //EFFECTS : returns the Category with given name if it exists, otherwise retruns null
+    public Category findCategory(String name){
+        return null;
+    }
+
+    //REQUIRES : category is not null
+    //MODIFIES : this
+    //EFFECTS : add the given category to inventory's list if it is not present
+    public void addCategory(Category category){
+        //stub
     }
 }

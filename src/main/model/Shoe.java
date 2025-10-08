@@ -40,7 +40,7 @@ public class Shoe {
         return 0;
     }
 
-    public String getShoeLoaction(){
+    public String getShoeLocation(){
         return null;
     }
 
