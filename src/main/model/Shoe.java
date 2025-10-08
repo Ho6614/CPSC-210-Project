@@ -11,43 +11,39 @@ public class Shoe {
     private boolean isSoldOut;
 
     // EFFECTS : shoe has the information of name, size, color, quantity and location
+    // REQUIRES : name, color, location are non-empty strings, size and quantity > 0 and isSoldOut is false when quantity > 0
     public Shoe(String name, int size, String color, int quantity, String location, boolean isSoldOut){
-        this.name = name;
-        this.size = size;
-        this.color = color;
-        this.quantity = quantity;
-        this.location = location;
-        this.isSoldOut = isSoldOut;
+        // stub
     }
 
     public void setQuantity(int quantity){
-        this.quantity = quantity;
+        // stub
     }
     public void setSoldOut(boolean soldOut){
-        this.isSoldOut = soldOut;
+        // stub
     }
 
     public String getShoeName(){
-        return this.name;
+        return null;
     }
     public int getShoeSize(){
-        return this.size;
+        return 0;
     }
     public String getShoeColor(){
-        return this.color;
+        return null;
     }
     public int getShoeQuantity(){
-        return this.quantity;
+        return 0;
     }
     public String getShoeLoaction(){
-        return this.location;
+        return null;
     }
     public boolean isSoldOut(){
-        return isSoldOut;
+        return false;
     }
-    
+    // MODIFIES : this
+    // EFFECTS : marks shoe as sold out and set its quantity to 0
     public void markSoldOut(){
-        this.isSoldOut = true;
-        this.quantity = 0;
+        // stub
     }
 }

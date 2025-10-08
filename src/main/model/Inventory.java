@@ -11,61 +11,54 @@ public class Inventory {
 
     //EFFECTS : Initializes an empty inventory
     public Inventory(){
-        shoes = new ArrayList<>();
+        // stub
     }
+    //REQUIRES : name and color are non-empty strings and size > 0
     //EFFECTS : returns true that matches name, size, and color
-    // if it exists in the inventory
-    // otherwise, return false
+    // if it exists in the inventory. otherwise, return false
     public boolean existCheck(String name,int size, String color){
-        for (Shoe shoe : shoes) {
-            if(shoe.getShoeName().equals(name)&&shoe.getShoeSize()==size&&shoe.getShoeColor().equals(color)){
-                return true;
-            }
-        }
         return false;
     }
+    //REQUIRES : name, color, location are non-empty strings and size and quantity > 0
     //MODIFIES : this
     //EFFECTS : adds a new shoe to the inventory if existCheck returns false
     // otherwise, increase stock by calling addStock().
     public void addShoe(String name, int size, String color, int quantity, String location){
-        boolean exist = existCheck(name, size, color);
-        if(exist){
-            addStock(name,size,color, quantity);
-        }else{
-            shoes.add(new Shoe(name,size,color,quantity,location,false));
-        }
+        // stub
     }
-
+    //REQUIRES : name and color are non-empty strings and size and quantity > 0
     //MODIFIES : this
     //EFFECTS : increases the quantity of the given shoe with given quantity
     // and set isSoldOut to false if it was sold out.
     public void addStock(String name, int size, String color, int quantity){
-        for (Shoe shoe : shoes) {
-            shoe.setQuantity(shoe.getShoeQuantity()+quantity);
-            if(shoe.isSoldOut() && shoe.getShoeQuantity() > 0){
-                shoe.setSoldOut(false);
-            }
-        }
+        // stub
     }
+    //REQUIRES : name, color and location are non-empty strings and size and quantity > 0
     //MODIFIES : this
-    //EFFECTS : removes the shoe from the list if it is sold out.
+    //EFFECTS : if quantity reaches 0, marks the shoe as sold out and remove from the list
+    // if quantity reaches negative, it throws an exception
     public void removeShoe(String name, int size, String color, int quantity, String location){
-        for (Shoe shoe : shoes) {
-            if(shoe.getShoeQuantity()-quantity>0){
-                removeStock(name, size, color, quantity);
-            } else if (shoe.getShoeQuantity()-quantity == 0) {
-                shoe.setSoldOut(true);
-            } else {
-                //stub Exception for negative stocks
-            }
-        }
+        // stub
     }
+    //REQUIRES : name and color are non-empty strings and size and quantity > 0
     //MODIFIES : this
-    //EFFECTS : removes the quantity of the given shoe with given quantity
-    // and set isSoldOut to true if it is sold out.
+    //EFFECTS : removes the quantity of the given shoe with given quantity and if quantity reaches 0, call removeShoe
     public void removeStock(String name,int size, String color, int quantity){
-        for (Shoe shoe : shoes) {
-            shoe.setQuantity(shoe.getShoeQuantity()-quantity);
-        }
+        // stub
+    }
+    //REQUIRES : category is a valid category name
+    //MODIFIES : this
+    //EFFECTS : remove all shoes that don't match with selected category
+    public void filterByCategory(String category){
+        // stub
+    }
+    //REQUIRES : location is non-empty string
+    //EFFECTS : returns all shoes that in given location
+    public List<Shoe> searchByLocation(String location){
+        return null;
+    }
+    //EFFECTS : returns all shoes that in inventory
+    public List<Shoe> getAllShoes(){
+        return null;
     }
 }
