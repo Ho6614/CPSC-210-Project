@@ -44,7 +44,7 @@ public class InventoryTest {
     @Test
     public void testRemoveShoe() {
         inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 3", "Jordan");
-        inventory.removeShoe("Jordan 1", 270, "Black", 3, "Aisle 3");
+        inventory.removeShoe("Jordan 1", 270, "Black", "Aisle 3");
 
         List<Shoe> shoes = inventory.getAllShoes();
         assertTrue(shoes.isEmpty());
@@ -64,7 +64,7 @@ public class InventoryTest {
         inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 3", "Jordan");
         assertTrue(inventory.existCheck("Jordan 1", 270, "Black"));
 
-        inventory.removeShoe("Jordan 1", 270, "Black", 3, "Aisle 3");
+        inventory.removeShoe("Jordan 1", 270, "Black", "Aisle 3");
         assertFalse(inventory.existCheck("Jordan 1", 270, "Black"));
     }
 
