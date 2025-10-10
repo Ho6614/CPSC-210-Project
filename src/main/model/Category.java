@@ -1,4 +1,5 @@
 package model;
+import java.util.ArrayList;
 import java.util.List;
 // Categoring container for the given shoes. The actual shoe is in inventory 
 // and category will refer to that shoe
@@ -7,7 +8,8 @@ public class Category {
     private List<String> shoes;
 
     public Category(String name){
-        // stub
+        this.name = name;
+        shoes = new ArrayList<>();
     }
     
     //REQUIRES : shoe is a non-empty string
@@ -15,24 +17,26 @@ public class Category {
     //EFFECTS : adds the shoe with given name into category 
     // if it is not already present
     public void insertShoe(String name){
-        //stub
+        if(name != null && !shoes.contains(name)){
+            shoes.add(name);
+        }
     }
 
     //EFFECTS : returns true if name is in category
     public boolean contains(String name){
-        return false;
+        return shoes.contains(name);
     }
 
     //EFFECTS : returns the name of category
     public String getName(){
-        return null;
+        return name;
     }
     //EFFECTS : return the size of the category
     public int getSize() {
-        return 0;
+        return shoes.size();
     }
     //EFFECTS : returns a list of all shoe names in this category
     public List<String> getShoes(){
-        return null;
+        return new ArrayList<String>(shoes);
     }
 }
