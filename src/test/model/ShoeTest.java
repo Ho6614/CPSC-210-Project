@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ShoeTest {
     private Shoe shoe;
 
+    @BeforeEach
     public void setUp() {
         shoe = new Shoe("Jordan",270,"Black",3,"Aisle 3",false);
     }
