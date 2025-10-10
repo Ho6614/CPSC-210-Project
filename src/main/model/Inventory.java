@@ -3,7 +3,6 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-import model.Shoe;
 
 // Main logic class that manages the shoe inventory.
 // Allows adding new shoes or increasing the quantity of existing ones, and decreases the stock when a sale occurs.
