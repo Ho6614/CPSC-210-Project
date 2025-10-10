@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Scanner;
 import model.Inventory;
 import model.Shoe;
-import model.Category;
 
 // User interface for Shoe Inventory application.
 // Handles user input and interacts with Inventory and user.
