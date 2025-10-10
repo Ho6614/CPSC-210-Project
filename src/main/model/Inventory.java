@@ -5,7 +5,7 @@ import model.Shoe;
 
 // Main logic class that manages the shoe inventory.
 // Allows adding new shoes or increasing the quantity of existing ones, and decreases the stock when a sale occurs.
-// Shoes can be filtered by category and searched by location
+// can categorize shoes
 public class Inventory {
     private List<Shoe> shoes;
     private List<Category> categories;
@@ -26,7 +26,8 @@ public class Inventory {
     //MODIFIES : this
     //EFFECTS : adds a new shoe to the inventory if existCheck returns false
     // otherwise, increase stock by calling addStock().
-    public void addShoe(String name, int size, String color, int quantity, String location){
+    // create the category if it does not exist.
+    public void addShoe(String name, int size, String color, int quantity, String location, String categoryName){
         // stub
     }
 
@@ -55,14 +56,14 @@ public class Inventory {
 
     //REQUIRES : category is a valid category name
     //MODIFIES : this
-    //EFFECTS : remove all shoes that don't match with selected category
+    //EFFECTS : remove all shoes that don't match with selected category for searching system
     public void filterByCategory(String category){
         // stub
     }
 
-    //REQUIRES : location is non-empty string
-    //EFFECTS : returns all shoes that in given location
-    public List<Shoe> searchByLocation(String location){
+    //REQUIRES : name is non-empty string
+    //EFFECTS : returns list of all shoes that matches with given name
+    public List<Shoe> searchByName(String name){
         return null;
     }
     
@@ -82,5 +83,10 @@ public class Inventory {
     //EFFECTS : add the given category to inventory's list if it is not present
     public void addCategory(Category category){
         //stub
+    }
+
+    // EFFECTS : returns a list of all category names in the inventory
+    public List<String> getAllCategoryNames(){
+        return null;
     }
 }
