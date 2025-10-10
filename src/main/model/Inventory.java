@@ -1,6 +1,8 @@
 package model;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Iterator;
+
 import model.Shoe;
 
 // Main logic class that manages the shoe inventory.
@@ -12,13 +14,19 @@ public class Inventory {
 
     //EFFECTS : Initializes an empty inventory
     public Inventory(){
-        // stub
+        shoes = new ArrayList<>();
+        categories = new ArrayList<>();
     }
 
     //REQUIRES : name and color are non-empty strings and size > 0
     //EFFECTS : returns true that matches name, size, and color
     // if it exists in the inventory. otherwise, return false
     public boolean existCheck(String name,int size, String color){
+        for (Shoe shoe : shoes) {
+            if(shoe.getShoeName().equals(name) && shoe.getShoeSize()==size&&shoe.getShoeColor().equals(color)){
+                return true;
+            }
+        }
         return false;
     }
 
@@ -28,7 +36,19 @@ public class Inventory {
     // otherwise, increase stock by calling addStock().
     // create the category if it does not exist.
     public void addShoe(String name, int size, String color, int quantity, String location, String categoryName){
-        // stub
+        if (existCheck(name, size, color)){
+            addStock(name,size,color,quantity);
+        } else {
+            Shoe newShoe = new Shoe(name, size, color, quantity, location, false);
+            shoes.add(newShoe);
+        }
+
+        Category category = findCategory(categoryName);
+        if(category == null){
+            category = new Category(categoryName);
+            addCategory(category);
+        }
+        category.insertShoe(name);
     }
 
     //REQUIRES : name and color are non-empty strings and size and quantity > 0
@@ -36,45 +56,92 @@ public class Inventory {
     //EFFECTS : increases the quantity of the given shoe with given quantity
     // and set isSoldOut to false if it was sold out.
     public void addStock(String name, int size, String color, int quantity){
-        // stub
+        for (Shoe shoe : shoes) {
+            if(shoe.getShoeName().equals(name) && shoe.getShoeSize()==size&&shoe.getShoeColor().equals(color)){
+                shoe.setQuantity(shoe.getShoeQuantity()+quantity);
+            if (shoe.isSoldOut() && shoe.getShoeQuantity()>0) {
+                shoe.setSoldOut(false);
+            }
+            break;
+            }
+        }
     }
 
     //REQUIRES : name, color and location are non-empty strings and size and quantity > 0
     //MODIFIES : this
     //EFFECTS : if quantity reaches 0, marks the shoe as sold out and remove from the list
     // if quantity reaches negative, it throws an exception
-    public void removeShoe(String name, int size, String color, int quantity, String location){
-        // stub
+    public void removeShoe(String name, int size, String color, String location){
+        for (Shoe shoe : shoes) {
+            if(shoe.getShoeName().equals(name) && shoe.getShoeSize() == size 
+            && shoe.getShoeColor().equals(color) && shoe.getShoeLocation().equals(location)){
+                shoe.markSoldOut();
+                shoes.remove(shoe);
+                return;
+            }
+        }
     }
 
     //REQUIRES : name and color are non-empty strings and size and quantity > 0
     //MODIFIES : this
     //EFFECTS : removes the quantity of the given shoe with given quantity and if quantity reaches 0, call removeShoe
     public void removeStock(String name,int size, String color, int quantity){
-        // stub
+        for (Shoe shoe : shoes) {
+            if (shoe.getShoeName().equals(name)&&shoe.getShoeSize()==size&& shoe.getShoeColor().equals(color)) {
+                int newQuantity = shoe.getShoeQuantity()-quantity;
+                
+                if(newQuantity>0){
+                    shoe.setQuantity(newQuantity);
+                } else{
+                    removeShoe(name, size, color, shoe.getShoeLocation());
+                }
+                return;
+            }
+        }
     }
 
     //REQUIRES : category is a valid category name
     //MODIFIES : this
     //EFFECTS : remove all shoes that don't match with selected category for searching system
-    public void filterByCategory(String category){
-        // stub
+    public void filterByCategory(String categoryName){
+        Category category = findCategory(categoryName);
+        if(category==null){
+            return;
+        }
+        Iterator<Shoe> iterator = shoes.iterator();
+        while(iterator.hasNext()){
+            Shoe shoe = iterator.next();
+            if (!category.contains(shoe.getShoeName())){
+                iterator.remove();
+            }
+        }
     }
 
     //REQUIRES : name is non-empty string
     //EFFECTS : returns list of all shoes that matches with given name
     public List<Shoe> searchByName(String name){
-        return null;
+        List<Shoe> matchedShoes = new ArrayList<>();
+        for (Shoe shoe : shoes) {
+            if(shoe.getShoeName().equals(name)){
+                matchedShoes.add(shoe);
+            }
+        }
+        return matchedShoes;
     }
     
     //EFFECTS : returns all shoes that in inventory
     public List<Shoe> getAllShoes(){
-        return null;
+        return new ArrayList<>(shoes);
     }
 
     //REQUIRES : name is non-empty string
     //EFFECTS : returns the Category with given name if it exists, otherwise retruns null
     public Category findCategory(String name){
+        for (Category category : categories) {
+            if(category.getName().equals(name)){
+                return category;
+            }
+        }
         return null;
     }
 
@@ -82,11 +149,24 @@ public class Inventory {
     //MODIFIES : this
     //EFFECTS : add the given category to inventory's list if it is not present
     public void addCategory(Category category){
-        //stub
+        boolean exists = false;
+        for (Category categoryList : categories) {
+            if(categoryList.getName().equals(category.getName())){
+            exists = true;
+            break;
+            }
+        }
+        if(!exists){
+            categories.add(category);
+        }
     }
 
     // EFFECTS : returns a list of all category names in the inventory
     public List<String> getAllCategoryNames(){
-        return null;
+        List<String> result = new ArrayList<>();
+        for (Category category : categories) {
+            result.add(category.getName());
+        }
+        return result;
     }
 }
