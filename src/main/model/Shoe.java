@@ -11,63 +11,65 @@ public class Shoe {
     private boolean isSoldOut;
 
     // EFFECTS : shoe has the information of name, size, color, quantity and location
-    // REQUIRES : name, color, location are non-empty strings, size and quantity > 0 and isSoldOut is false when quantity > 0
-    public Shoe(String name, int size, String color, int quantity, String location, boolean isSoldOut){
+    // REQUIRES : name, color, location are non-empty strings, size and quantity > 0 
+    // and isSoldOut is false when quantity > 0
+    public Shoe(String name, int size, String color, int quantity, String location, boolean isSoldOut) {
         this.name = name;
         this.size = size;
         this.color = color;
         this.quantity = quantity;
-         this.location = location;
+        this.location = location;
         this.isSoldOut = isSoldOut;
     }
 
-    public void setQuantity(int quantity){
+    public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
 
-    public void setSoldOut(boolean soldOut){
+    public void setSoldOut(boolean soldOut) {
         this.isSoldOut = soldOut;
     }
 
-    public String getShoeName(){
+    public String getShoeName() {
         return this.name;
     }
 
-    public int getShoeSize(){
+    public int getShoeSize() {
         return this.size;
     }
 
-    public String getShoeColor(){
+    public String getShoeColor() {
         return this.color;
     }
 
-    public int getShoeQuantity(){
+    public int getShoeQuantity() {
         return this.quantity;
     }
 
-    public String getShoeLocation(){
+    public String getShoeLocation() {
         return this.location;
     }
 
-    public boolean isSoldOut(){
+    public boolean isSoldOut() {
         return isSoldOut;
     }
     
     // MODIFIES : this
     // EFFECTS : marks shoe as sold out and set its quantity to 0
-    public void markSoldOut(){
+    public void markSoldOut() {
         this.isSoldOut = true;
         this.quantity = 0;
     }
+
     // EFFECTS : check and return the shoe's inventory condition
     public String getStatusDescription() {
-    if (isSoldOut) {
-        return name + " is sold out.";
-    } else if (quantity < 5) {
-        return name + " is running low (" + quantity + " left).";
-    } else {
-        return name + " is available (" + quantity + " in stock).";
+        if (isSoldOut) {
+            return name + " is sold out.";
+        } else if (quantity < 5) {
+            return name + " is running low (" + quantity + " left).";
+        } else {
+            return name + " is available (" + quantity + " in stock).";
+        }
     }
-}
 
 }
