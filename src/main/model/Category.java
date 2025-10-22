@@ -9,6 +9,7 @@ public class Category {
     private String name;
     private List<String> shoes; 
 
+    //EFFECTS : Initialize the Category with given name and empty shoes List
     public Category(String name) {
         this.name = name;
         shoes = new ArrayList<>();
