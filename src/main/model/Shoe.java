@@ -17,7 +17,7 @@ public class Shoe {
         this.size = size;
         this.color = color;
         this.quantity = quantity;
-        this.location = location;
+         this.location = location;
         this.isSoldOut = isSoldOut;
     }
 
@@ -59,4 +59,15 @@ public class Shoe {
         this.isSoldOut = true;
         this.quantity = 0;
     }
+    // EFFECTS : check and return the shoe's inventory condition
+    public String getStatusDescription() {
+    if (isSoldOut) {
+        return name + " is sold out.";
+    } else if (quantity < 5) {
+        return name + " is running low (" + quantity + " left).";
+    } else {
+        return name + " is available (" + quantity + " in stock).";
+    }
+}
+
 }
