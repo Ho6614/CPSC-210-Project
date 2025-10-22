@@ -83,13 +83,13 @@ public class ShoeApp {
         String name = input.nextLine();
 
         printer.printMessage("Enter size (integer): ");
-        int size = input.nextInt();
+        int size = Integer.parseInt(input.nextLine());
 
         printer.printMessage("Enter color: ");
         String color = input.nextLine();
 
         printer.printMessage("Enter quantity: ");
-        int quantity = input.nextInt();
+        int quantity = Integer.parseInt(input.nextLine());
 
         printer.printMessage("Enter location: ");
         String location = input.nextLine();
@@ -107,13 +107,13 @@ public class ShoeApp {
         String name = input.nextLine();
 
         printer.printMessage("Enter size: ");
-        int size = input.nextInt();
+        int size = Integer.parseInt(input.nextLine());
 
         printer.printMessage("Enter color: ");
         String color = input.nextLine();
 
         printer.printMessage("Enter quantity to remove: ");
-        int quantity = input.nextInt();
+        int quantity = Integer.parseInt(input.nextLine());
 
         inventory.removeStock(name, size, color, quantity);
         printer.printMessage("Stock updated");
