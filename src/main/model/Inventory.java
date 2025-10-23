@@ -49,6 +49,9 @@ public class Inventory {
             addCategory(category);
         }
         category.insertShoe(name);
+
+
+
     }
 
     //REQUIRES : name and color are non-empty strings and size and quantity > 0
@@ -74,34 +77,49 @@ public class Inventory {
     //EFFECTS : if quantity reaches 0, marks the shoe as sold out and remove from the list
     // if quantity reaches negative, it throws an exception
     public void removeShoe(String name, int size, String color, String location) {
-        for (Shoe shoe : shoes) {
-            if (shoe.getShoeName().equals(name) && shoe.getShoeSize() == size 
-                    && shoe.getShoeColor().equals(color) && shoe.getShoeLocation().equals(location)) {
+        Iterator<Shoe> iterator = shoes.iterator();
+        while (iterator.hasNext()) {
+            Shoe shoe = iterator.next();
+            if (shoe.getShoeName().equals(name)
+                    && shoe.getShoeSize() == size
+                    && shoe.getShoeColor().equals(color)
+                    && shoe.getShoeLocation().equals(location)) {
                 shoe.markSoldOut();
-                shoes.remove(shoe);
+                iterator.remove();
                 return;
             }
         }
     }
 
+
     //REQUIRES : name and color are non-empty strings and size and quantity > 0
     //MODIFIES : this
     //EFFECTS : removes the quantity of the given shoe with given quantity and if quantity reaches 0, call removeShoe
-    public void removeStock(String name,int size, String color, int quantity) {
+    public void removeStock(String name, int size, String color, int quantity) {
+        boolean found = false;
         for (Shoe shoe : shoes) {
-            if (shoe.getShoeName().equals(name) && shoe.getShoeSize() == size
+            if (shoe.getShoeName().equals(name)
+                    && shoe.getShoeSize() == size
                     && shoe.getShoeColor().equals(color)) {
+
+                found = true;
                 int newQuantity = shoe.getShoeQuantity() - quantity;
-                
+
                 if (newQuantity > 0) {
                     shoe.setQuantity(newQuantity);
-                } else {
+                } else if (newQuantity == 0) {
                     removeShoe(name, size, color, shoe.getShoeLocation());
+                } else {
+                    throw new IllegalArgumentException("Quantity cannot go negative");
                 }
-                return;
+                break;
             }
         }
+        if (!found) { 
+            return;
+        }
     }
+
 
     //REQUIRES : category is a valid category name
     //MODIFIES : this
@@ -119,6 +137,8 @@ public class Inventory {
             }
         }
     }
+
+
 
     //REQUIRES : name is non-empty string
     //EFFECTS : returns list of all shoes that matches with given name
@@ -172,4 +192,5 @@ public class Inventory {
         }
         return result;
     }
+    
 }
