@@ -92,6 +92,8 @@ public class Inventory {
     }
 
 
+
+
     //REQUIRES : name and color are non-empty strings and size and quantity > 0
     //MODIFIES : this
     //EFFECTS : removes the quantity of the given shoe with given quantity and if quantity reaches 0, call removeShoe
