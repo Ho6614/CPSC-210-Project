@@ -20,7 +20,7 @@ public class Category {
     //EFFECTS : adds the shoe with given name into category 
     // if it is not already present
     public void insertShoe(String name) {
-        if (name != null && !shoes.contains(name)) {
+        if (name != null && !name.isEmpty() && !shoes.contains(name)) {
             shoes.add(name);
         }
     } 
