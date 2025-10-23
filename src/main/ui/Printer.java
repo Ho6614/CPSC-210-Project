@@ -1,10 +1,15 @@
 package ui;
 
 import java.util.List;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Shoe;
+
+@ExcludeFromJacocoGeneratedReport
 
 // Handles all console printing for ShoeApp
 public class Printer {
+
 
     // EFFECTS: prints general message
     public void printMessage(String message) {
