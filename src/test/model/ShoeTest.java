@@ -22,9 +22,21 @@ public class ShoeTest {
     }
 
     @Test
+    public void testGetStatusDescription_SoldOut() {
+        shoe.markSoldOut();
+        assertEquals("Jordan is sold out.", shoe.getStatusDescription());
+    }
+
+    @Test
     public void testMarkSoldOut(){
         shoe.markSoldOut();
         assertEquals(0,shoe.getShoeQuantity());
         assertTrue(shoe.isSoldOut());
     }
+    @Test
+    public void testGetStatusDescription_Available() {
+        shoe.setQuantity(10);
+        shoe.setSoldOut(false);
+        assertEquals("Jordan is available (10 in stock).", shoe.getStatusDescription());
+}
 }
