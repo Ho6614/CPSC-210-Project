@@ -11,13 +11,17 @@ public class CategoryTest {
     public void setUp(){
         category = new Category("Jordan");
     }
-
     @Test
     public void testConstructor() {
         assertEquals("Jordan",category.getName());
         assertEquals(0,category.getSize());
     }
 
+    @Test
+    public void testInsertNull(){
+        category.insertShoe(null);
+        assertEquals(0,category.getSize());
+    }
     @Test
     public void testInsertSingleShoe(){
         category.insertShoe("Jordan Tatum 4");
