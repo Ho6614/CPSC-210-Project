@@ -2,12 +2,18 @@ package ui;
 
 import java.util.List;
 import java.util.Scanner;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Inventory;
 import model.Shoe;
+
+
+@ExcludeFromJacocoGeneratedReport
 
 // User interface for Shoe Inventory application.
 // Handles user input and interacts with Inventory and user.
 public class ShoeApp {
+    
     private Inventory inventory;
     private Printer printer;
     private Scanner input;
@@ -135,8 +141,8 @@ public class ShoeApp {
     private void handleFilterByCategory() {
         printer.printMessage("Enter category name: ");
         String categoryName = input.nextLine();
-        List<Shoe> filtered = inventory.getAllShoes();
         inventory.filterByCategory(categoryName);
+        List<Shoe> filtered = inventory.getAllShoes();
         if (filtered.isEmpty()) {
             printer.printMessage("No shoes found for this category.");
         } else {
