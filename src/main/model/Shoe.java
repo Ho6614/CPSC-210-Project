@@ -63,7 +63,7 @@ public class Shoe {
 
     // EFFECTS : check and return the shoe's inventory condition
     public String getStatusDescription() {
-        if (isSoldOut) {
+        if (isSoldOut || quantity == 0) {
             return name + " is sold out.";
         } else if (quantity < 5) {
             return name + " is running low (" + quantity + " left).";
@@ -71,5 +71,5 @@ public class Shoe {
             return name + " is available (" + quantity + " in stock).";
         }
     }
-
 }
+
