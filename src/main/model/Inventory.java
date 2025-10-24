@@ -3,12 +3,15 @@ package model;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Iterator;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
 
 
 // Main logic class that manages the shoe inventory.
 // Allows adding new shoes or increasing the quantity of existing ones, and decreases the stock when a sale occurs.
 // can categorize shoes
-public class Inventory {
+public class Inventory implements Writable {
     private List<Shoe> shoes;
     private List<Category> categories;
 
@@ -194,5 +197,53 @@ public class Inventory {
         }
         return result;
     }
-    
+
+    // EFFECTS: returns this inventory as a JSON object
+    @Override
+
+        public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("shoes", shoesToJson());
+        json.put("categories", categoriesToJson());
+        return json;
+    }
+
+// EFFECTS: returns shoes in this inventory as a JSON array
+    private JSONArray shoesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Shoe shoe : shoes) {
+            JSONObject shoeJson = new JSONObject();
+            shoeJson.put("name", shoe.getShoeName());
+            shoeJson.put("size", shoe.getShoeSize());
+            shoeJson.put("color", shoe.getShoeColor());
+            shoeJson.put("quantity", shoe.getShoeQuantity());
+            shoeJson.put("location", shoe.getShoeLocation());
+            shoeJson.put("isSoldOut", shoe.isSoldOut());
+            for (Category c : categories) {
+                if (c.contains(shoe.getShoeName())) {
+                    shoeJson.put("category", c.getName());
+                    break;
+                }
+            }
+            jsonArray.put(shoeJson);
+        }
+
+        return jsonArray;
+    }
+
+    // EFFECTS: returns categories in this inventory as a JSON array
+    private JSONArray categoriesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Category c : categories) {
+            JSONObject categoryJson = new JSONObject();
+            categoryJson.put("name", c.getName());
+            categoryJson.put("shoes", new JSONArray(c.getShoes()));
+            jsonArray.put(categoryJson);
+        }
+
+        return jsonArray;
+    }
+
 }
