@@ -1,0 +1,29 @@
+{
+    "categories": [{
+        "name": "Sneakers",
+        "shoes": [
+            "AirMax",
+            "Jordan"
+        ]
+    }],
+    "shoes": [
+        {
+            "quantity": 5,
+            "size": 42,
+            "color": "Black",
+            "name": "AirMax",
+            "isSoldOut": false,
+            "location": "A1",
+            "category": "Sneakers"
+        },
+        {
+            "quantity": 2,
+            "size": 43,
+            "color": "Red",
+            "name": "Jordan",
+            "isSoldOut": false,
+            "location": "B2",
+            "category": "Sneakers"
+        }
+    ]
+}
