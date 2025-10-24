@@ -6,10 +6,11 @@ import java.util.Scanner;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Inventory;
 import model.Shoe;
-
+import persistence.JsonReader;
+import persistence.JsonWriter;
+import java.io.IOException;
 
 @ExcludeFromJacocoGeneratedReport
-
 // User interface for Shoe Inventory application.
 // Handles user input and interacts with Inventory and user.
 public class ShoeApp {
@@ -18,11 +19,17 @@ public class ShoeApp {
     private Printer printer;
     private Scanner input;
 
-    // EFFECTS: initializes Inventory, Printer, Scanner, and runs main menu loop
+    private static final String JSON_STORE = "./data/inventory.json";
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+
+    // EFFECTS: initializes Inventory, Printer, Scanner, JSON tools, and runs main menu loop
     public ShoeApp() {
         inventory = new Inventory();
         printer = new Printer();
         input = new Scanner(System.in);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runApp();
     }
 
@@ -30,10 +37,13 @@ public class ShoeApp {
     private void runApp() {
         boolean running = true;
         printer.printWelcome();
+        loadInventory();
+
         while (running) {
             displayMenu();
             String command = input.nextLine();
-            if (command.equals("Q")) {
+            if (command.equalsIgnoreCase("Q")) {
+                handleQuit();
                 running = false;
             } else {
                 handleCommand(command);
@@ -167,6 +177,39 @@ public class ShoeApp {
             printer.printMessage("No categories available.");
         } else {
             printer.printCategories(categories);
+        }
+    }
+
+    // EFFECTS: loads inventory data from file if available
+    private void loadInventory() {
+        try {
+            inventory = jsonReader.read();
+            printer.printMessage("Loaded inventory data from " + JSON_STORE);
+        } catch (IOException e) {
+            printer.printMessage("No existing data found. Starting with an empty inventory.");
+        }
+    }
+
+    // EFFECTS: saves current inventory data to file
+    private void saveInventory() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(inventory);
+            jsonWriter.close();
+            printer.printMessage("Saved inventory data to " + JSON_STORE);
+        } catch (IOException e) {
+            printer.printMessage("Error saving to file: " + JSON_STORE);
+        }
+    }
+
+    // EFFECTS: asks user if they want to save before quitting
+    private void handleQuit() {
+        printer.printMessage("Would you like to save your current data? (Y/N): ");
+        String choice = input.nextLine().trim().toUpperCase();
+        if (choice.equals("Y")) {
+            saveInventory();
+        } else {
+            printer.printMessage("Changes were not saved.");
         }
     }
 }
