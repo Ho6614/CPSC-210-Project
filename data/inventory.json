@@ -1,0 +1,36 @@
+{
+    "categories": [
+        {
+            "name": "Jordan",
+            "shoes": ["Jordan 47"]
+        },
+        {
+            "name": "Airmax",
+            "shoes": ["AirMax 47"]
+        },
+        {
+            "name": "AirMax",
+            "shoes": ["AirMax 5"]
+        }
+    ],
+    "shoes": [
+        {
+            "quantity": 3,
+            "size": 250,
+            "color": "red",
+            "name": "Jordan 47",
+            "isSoldOut": false,
+            "location": "Aisle 3",
+            "category": "Jordan"
+        },
+        {
+            "quantity": 5,
+            "size": 270,
+            "color": "Black",
+            "name": "AirMax 47",
+            "isSoldOut": false,
+            "location": "Aisel 1",
+            "category": "Airmax"
+        }
+    ]
+}
