@@ -1,4 +1,6 @@
-// File: src/test/persistence/JsonReaderTest.java
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+
 package persistence;
 
 import model.Inventory;
