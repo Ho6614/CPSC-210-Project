@@ -4,7 +4,6 @@
 package persistence;
 
 import model.Inventory;
-import model.Shoe;
 import model.Category;
 import org.json.JSONArray;
 import org.json.JSONObject;
