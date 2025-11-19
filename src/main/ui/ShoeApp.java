@@ -37,8 +37,7 @@ public class ShoeApp {
     private void runApp() {
         boolean running = true;
         printer.printWelcome();
-        loadInventory();
-
+        askLoadInventory();
         while (running) {
             displayMenu();
             String command = input.nextLine();
@@ -50,6 +49,20 @@ public class ShoeApp {
             }
         }
         printer.printMessage("Goodbye!");
+    }
+    // EFFECTS: prompts the user whether to load existing inventory daa
+    //          if user enters "Y", loads inventory from file
+    //          otherwise starts with an empty inventory (does nothing).
+
+    private void askLoadInventory() {
+        printer.printMessage("Load existing data? (Y/N): ");
+        String choice = input.nextLine().trim().toUpperCase();
+
+        if (choice.equals("Y")) {
+            loadInventory();
+        } else {
+            printer.printMessage("Starting with an empty inventory.");
+        }
     }
 
     // EFFECTS: displays the main menu options
