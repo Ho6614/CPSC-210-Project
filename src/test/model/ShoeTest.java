@@ -44,4 +44,18 @@ public class ShoeTest {
         shoe.setSoldOut(false);
         assertEquals("Jordan is available (10 in stock).", shoe.getStatusDescription());
 }
+    @Test
+    public void testGetStatusDescription_RunningLow() {
+        shoe.setQuantity(3);   // 3 < 5 → running low
+        shoe.setSoldOut(false);
+        assertEquals("Jordan is running low (3 left).", shoe.getStatusDescription());
+}
+    @Test
+    public void testGetStatusDescription_ZeroQuantityNotSoldOut() {
+    
+        shoe.setQuantity(0);    
+        shoe.setSoldOut(false);
+        assertEquals("Jordan is sold out.", shoe.getStatusDescription());
+}
+
 }
