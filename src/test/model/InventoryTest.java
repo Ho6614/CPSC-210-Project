@@ -1,6 +1,9 @@
 package model;
 
 import java.util.List;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -230,9 +233,94 @@ public class InventoryTest {
 }
 
     @Test
-        public void testRemoveStockNoShoesAtAll() {
+    public void testRemoveStockNoShoesAtAll() {
         inventory.removeStock("Jordan 1", 270, "Black", 1);
         assertTrue(inventory.getAllShoes().isEmpty());
-    }
+}
+    @Test
+    public void testExistCheckSizeMismatch() {
+        inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 1", "Jordan");
+        assertFalse(inventory.existCheck("Jordan 1", 275, "Black"));
+}
+
+    @Test
+    public void testExistCheckColorMismatch() {
+        inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 1", "Jordan");
+        assertFalse(inventory.existCheck("Jordan 1", 270, "Red"));
+}
+
+    @Test
+    public void testAddStockSizeMismatch() {
+        inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 1", "Jordan");
+        inventory.addStock("Jordan 1", 275, "Black", 5);
+        assertEquals(3, inventory.getAllShoes().get(0).getShoeQuantity());
+}
+    @Test
+    public void testAddStockColorMismatch() {
+        inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 1", "Jordan");
+        inventory.addStock("Jordan 1", 270, "Red", 5);
+        assertEquals(3, inventory.getAllShoes().get(0).getShoeQuantity());
+}
+    @Test
+    public void testAddStockNotSoldOut() {
+        inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 1", "Jordan");
+        inventory.addStock("Jordan 1", 270, "Black", 5);
+        Shoe shoe = inventory.getAllShoes().get(0);
+        assertFalse(shoe.isSoldOut());
+        assertEquals(8, shoe.getShoeQuantity());
+}
+    @Test
+    public void testAddStockSoldOutZeroQuantity() {
+        inventory.addShoe("Jordan 1", 270, "Black", 0, "Aisle 1", "Jordan");
+        Shoe shoe = inventory.getAllShoes().get(0);
+        shoe.markSoldOut();
+        inventory.addStock("Jordan 1", 270, "Black", 0);
+        assertTrue(shoe.isSoldOut());
+        assertEquals(0, shoe.getShoeQuantity());
+}
+    @Test
+        public void testRemoveShoeSizeMismatch() {
+        inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 3", "Jordan");
+        inventory.removeShoe("Jordan 1", 275, "Black", "Aisle 3");
+        assertEquals(1, inventory.getAllShoes().size());
+}
+    @Test
+    public void testRemoveShoeColorMismatch() {
+        inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 3", "Jordan");
+        inventory.removeShoe("Jordan 1", 270, "Red", "Aisle 3");
+        assertEquals(1, inventory.getAllShoes().size());
+}
+
+    @Test
+    public void testRemoveShoeLocationMismatch() {
+        inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 3", "Jordan");
+        inventory.removeShoe("Jordan 1", 270, "Black", "Aisle X");
+        assertEquals(1, inventory.getAllShoes().size());
+}
+    @Test
+    public void testRemoveStockNegativeQuantityThrowsException() {
+        inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 3", "Jordan");
+        try {
+            inventory.removeStock("Jordan 1", 270, "Black", 5);
+            fail("Expected IllegalArgumentException was not thrown");
+        } catch (IllegalArgumentException e) {
+            //expected
+        }
+}
+    @Test
+    public void testRemoveStockSizeMismatch() {
+        inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 3", "Jordan");
+        inventory.removeStock("Jordan 1", 275, "Black", 1);
+        assertEquals(1, inventory.getAllShoes().size());
+        assertEquals(3, inventory.getAllShoes().get(0).getShoeQuantity());
+}
+    @Test
+    public void testRemoveStockColorMismatch() {
+        inventory.addShoe("Jordan 1", 270, "Black", 3, "Aisle 3", "Jordan");
+
+        inventory.removeStock("Jordan 1", 270, "Red", 1);
+        assertEquals(1, inventory.getAllShoes().size());
+        assertEquals(3, inventory.getAllShoes().get(0).getShoeQuantity());
+}
 
 }
