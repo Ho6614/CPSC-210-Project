@@ -52,6 +52,12 @@ public class CategoryTest {
         assertEquals(1,category.getSize());
     }
     @Test
+    public void testInsertEmptyName() {
+    category.insertShoe("");
+    assertEquals(0, category.getSize());
+    }
+
+    @Test
     public void testContains(){
         category.insertShoe("Jordan Tatum 4");
         assertFalse(category.contains("Jordan Tatum 3"));
