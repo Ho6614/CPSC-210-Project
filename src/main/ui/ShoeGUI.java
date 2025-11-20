@@ -1,9 +1,11 @@
 package ui;
 
-import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Inventory;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import ui.GUIpanels.SearchPanel;
 import persistence.JsonReader;
 import persistence.JsonWriter;
+import ui.GUIpanels.SearchPanel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -134,9 +136,7 @@ public class ShoeGUI extends JFrame {
     }
 
     private void showSearchPanel() {
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.add(new JLabel("Search Shoes panel.", SwingConstants.CENTER),
-                BorderLayout.CENTER);
+        JPanel panel = new SearchPanel(inventory);
         setMainContentPanel(panel);
     }
 
