@@ -1,4 +1,4 @@
-package ui.GUIpanels;
+package ui.guiPanel;
 
 import model.Inventory;
 import model.Shoe;

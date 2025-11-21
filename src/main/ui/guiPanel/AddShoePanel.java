@@ -1,4 +1,4 @@
-package ui.GUIpanels;
+package ui.guiPanel;
 
 import model.Inventory;
 
@@ -74,23 +74,17 @@ public class AddShoePanel extends JPanel {
             String color = colorField.getText().trim();
             String location = locationField.getText().trim();
             String category = categoryField.getText().trim();
-
             if (name.isEmpty() || color.isEmpty() || location.isEmpty() || category.isEmpty()) {
                 throw new IllegalArgumentException("All fields must be non-empty.");
             }
-
             int size = Integer.parseInt(sizeField.getText().trim());
             int quantity = Integer.parseInt(quantityField.getText().trim());
-
             inventory.addShoe(name, size, color, quantity, location, category);
-
             JOptionPane.showMessageDialog(this,
                     "Shoe added or updated successfully.",
                     "Success",
                     JOptionPane.INFORMATION_MESSAGE);
-
             clearFields();
-
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(this,
                     "Size and Quantity must be integers.",

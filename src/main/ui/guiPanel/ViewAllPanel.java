@@ -1,4 +1,4 @@
-package ui.GUIpanels;
+package ui.guiPanel;
 
 import model.Inventory;
 import model.Shoe;
@@ -7,56 +7,70 @@ import model.Category;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import java.util.Map;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-public class CategoryPanel extends JPanel {
+public class ViewAllPanel extends JPanel {
 
     private Inventory inventory;
 
-    private DefaultListModel<String> categoryModel;
-    private JList<String> categoryList;
+    private DefaultListModel<String> aisleModel;
+    private JList<String> aisleList;
 
     private DefaultListModel<String> shoeModel;
     private JList<String> shoeList;
 
     private JTextArea detailArea;
+    private StockGraphPanel graphPanel;
+    private Map<String, List<Shoe>> aisleMap;
 
-    public CategoryPanel(Inventory inventory) {
+    public ViewAllPanel(Inventory inventory) {
         this.inventory = inventory;
+        this.aisleMap = new HashMap<>();
 
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        initCategoryList();
+        buildAisleMap();
+        initAisleList();
         initShoeList();
         initDetailArea();
+        initDetailAndGraphPanel();
     }
 
-    private void initCategoryList() {
-        categoryModel = new DefaultListModel<>();
-        categoryList = new JList<>(categoryModel);
-        categoryList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    private void buildAisleMap() {
+        aisleMap.clear();
 
-        refreshCategoryList();
+        List<Shoe> allShoes = inventory.getAllShoes();
+        for (Shoe s : allShoes) {
+            String aisle = s.getShoeLocation();
 
-        categoryList.addListSelectionListener(e -> {
+            aisleMap.putIfAbsent(aisle, new ArrayList<>());
+            aisleMap.get(aisle).add(s);
+        }
+    }
+
+    private void initAisleList() {
+        aisleModel = new DefaultListModel<>();
+        aisleList = new JList<>(aisleModel);
+        aisleList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+        for (String aisle : aisleMap.keySet()) {
+            aisleModel.addElement(aisle);
+        }
+
+        aisleList.addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
-                showShoesOfCategory();
+                showShoesInAisle();
             }
         });
 
-        JScrollPane scroll = new JScrollPane(categoryList);
+        JScrollPane scroll = new JScrollPane(aisleList);
         scroll.setPreferredSize(new Dimension(200, 400));
-        scroll.setBorder(BorderFactory.createTitledBorder("Categories"));
+        scroll.setBorder(BorderFactory.createTitledBorder("Aisles"));
 
         add(scroll, BorderLayout.WEST);
-    }
-
-    private void refreshCategoryList() {
-        categoryModel.clear();
-        List<String> catNames = inventory.getAllCategoryNames();
-        for (String name : catNames) {
-            categoryModel.addElement(name);
-        }
     }
 
     private void initShoeList() {
@@ -76,22 +90,37 @@ public class CategoryPanel extends JPanel {
         add(scroll, BorderLayout.CENTER);
     }
 
-    private void showShoesOfCategory() {
+    private void showShoesInAisle() {
         shoeModel.clear();
         detailArea.setText("");
 
-        String selectedCategory = categoryList.getSelectedValue();
-        if (selectedCategory == null) return;
+        String selectedAisle = aisleList.getSelectedValue();
+        if (selectedAisle == null) return;
 
-        Category cat = inventory.findCategory(selectedCategory);
-        if (cat == null) return;
+        List<Shoe> shoes = aisleMap.get(selectedAisle);
+        if (shoes == null) return;
 
-        for (String shoeName : cat.getShoes()) {
-            List<Shoe> shoes = inventory.searchByName(shoeName);
-            for (Shoe s : shoes) {
-                shoeModel.addElement(formatShort(s));
-            }
+        for (Shoe s : shoes) {
+            shoeModel.addElement(formatShort(s));
         }
+    }
+    private void initDetailAndGraphPanel() {
+
+        detailArea = new JTextArea();
+        detailArea.setEditable(false);
+        detailArea.setFont(new Font("Monospaced", Font.PLAIN, 14));
+        JScrollPane detailScroll = new JScrollPane(detailArea);
+        detailScroll.setBorder(BorderFactory.createTitledBorder("Details"));
+        detailScroll.setPreferredSize(new Dimension(300, 200));
+
+        graphPanel = new StockGraphPanel(inventory);
+        graphPanel.setPreferredSize(new Dimension(300, 300));
+
+        JPanel rightPanel = new JPanel(new BorderLayout());
+        rightPanel.add(detailScroll, BorderLayout.NORTH);
+        rightPanel.add(graphPanel, BorderLayout.CENTER);
+
+        add(rightPanel, BorderLayout.EAST);
     }
 
     private void initDetailArea() {
@@ -118,15 +147,13 @@ public class CategoryPanel extends JPanel {
 
         String shoeName = selected.split("\\|")[0].trim();
 
-        List<Shoe> result = inventory.searchByName(shoeName);
-        if (result.isEmpty()) return;
+        List<Shoe> candidates = inventory.searchByName(shoeName);
+        if (candidates.isEmpty()) return;
 
-        // 동일 이름이라도 size/color 다를 수 있으니 선택 항목에 따라 정확히 찾기
         Shoe target = null;
-        for (Shoe s : result) {
+        for (Shoe s : candidates) {
             if (selected.contains("size " + s.getShoeSize()) &&
-                selected.contains(s.getShoeColor()))
-            {
+                selected.contains(s.getShoeColor())) {
                 target = s;
                 break;
             }
@@ -145,6 +172,7 @@ public class CategoryPanel extends JPanel {
                 "Category  : " + categoryName + "\n" +
                 "Sold Out  : " + (target.isSoldOut() ? "YES" : "NO")
         );
+        graphPanel.repaint();
     }
 
     private String findCategoryName(Shoe shoe) {

@@ -2,14 +2,13 @@ package ui;
 
 import model.Inventory;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
-import ui.GUIpanels.SearchPanel;
 import persistence.JsonReader;
 import persistence.JsonWriter;
-import ui.GUIpanels.SearchPanel;
-import ui.GUIpanels.AddShoePanel;
-import ui.GUIpanels.CategoryPanel;
-import ui.GUIpanels.StockPanel;
-import ui.GUIpanels.ViewAllPanel;
+import ui.guiPanel.AddShoePanel;
+import ui.guiPanel.CategoryPanel;
+import ui.guiPanel.SearchPanel;
+import ui.guiPanel.StockPanel;
+import ui.guiPanel.ViewAllPanel;
 
 import javax.swing.*;
 import java.awt.*;
