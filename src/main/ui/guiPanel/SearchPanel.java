@@ -27,6 +27,7 @@ public class SearchPanel extends JPanel {
         initResultListArea();
         initDetailArea();
     }
+
     private void initTopInputArea() {
         JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
@@ -99,31 +100,35 @@ public class SearchPanel extends JPanel {
 
     private void showDetail() {
         String selected = resultList.getSelectedValue();
-        if (selected == null) return;
+        if (selected == null) {
+            return;
+        }
 
         String shoeName = selected.split("\\|")[0].trim();
 
         List<Shoe> result = inventory.searchByName(shoeName);
-        if (result.isEmpty()) return;
+        if (result.isEmpty()) {
+            return;
+        }
 
         Shoe s = result.get(0);
 
         String categoryName = findCategoryName(s);
 
         detailArea.setText(
-                "Name      : " + s.getShoeName() + "\n" +
-                "Size      : " + s.getShoeSize() + "\n" +
-                "Color     : " + s.getShoeColor() + "\n" +
-                "Quantity  : " + s.getShoeQuantity() + "\n" +
-                "Location  : " + s.getShoeLocation() + "\n" +
-                "Category  : " + (categoryName == null ? "-" : categoryName) + "\n" +
-                "Sold Out  : " + (s.isSoldOut() ? "YES" : "NO")
+                "Name      : " + s.getShoeName() + "\n" 
+                + "Size      : " + s.getShoeSize() + "\n"
+                + "Color     : " + s.getShoeColor() + "\n"
+                + "Quantity  : " + s.getShoeQuantity() + "\n"
+                + "Location  : " + s.getShoeLocation() + "\n"
+                + "Category  : " + (categoryName == null ? "-" : categoryName) + "\n"
+                + "Sold Out  : " + (s.isSoldOut() ? "YES" : "NO")
         );
     }
 
     private String formatShort(Shoe s) {
-        return s.getShoeName() + " | size " + s.getShoeSize() +
-                " | " + s.getShoeColor();
+        return s.getShoeName() + " | size " + s.getShoeSize() 
+               + " | " + s.getShoeColor();
     }
 
     private String findCategoryName(Shoe shoe) {
