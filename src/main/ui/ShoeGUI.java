@@ -7,6 +7,7 @@ import persistence.JsonReader;
 import persistence.JsonWriter;
 import ui.GUIpanels.SearchPanel;
 import ui.GUIpanels.AddShoePanel;
+import ui.GUIpanels.StockPanel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -25,25 +26,22 @@ public class ShoeGUI extends JFrame {
 
     private JPanel mainContentPanel;
 
+    // EFFECTS: initializes GUI window, inventory, JSON tools, layout, load option popup
     public ShoeGUI() {
         super("Shoe Inventory Manager (GUI)");
-
         inventory = new Inventory();
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
-
         setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         setSize(1200, 800);
         setLocationRelativeTo(null);
-
         initWindowListener();
         initLayout();
-
         askLoadOnStart();
-
         setVisible(true);
     }
-
+ 
+    // EFFECTS: adds a closing listener that asks user to save before exit
     private void initWindowListener() {
         addWindowListener(new WindowAdapter() {
             @Override
@@ -53,71 +51,61 @@ public class ShoeGUI extends JFrame {
         });
     }
 
+    // EFFECTS: sets up the layout, right side buttons, title panel, and initializes main content panel
     private void initLayout() {
         setLayout(new BorderLayout());
-
         JPanel topPanel = new JPanel(new BorderLayout());
         topPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-
         JLabel emojiLabel = new JLabel("👟", SwingConstants.LEFT);
         emojiLabel.setFont(new Font("Dialog", Font.PLAIN, 40));
-
         JLabel titleLabel = new JLabel(" Shoe Inventory Manager");
         titleLabel.setFont(new Font("Dialog", Font.BOLD, 24));
-
         JPanel titlePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         titlePanel.add(emojiLabel);
         titlePanel.add(titleLabel);
-
         topPanel.add(titlePanel, BorderLayout.WEST);
-
         add(topPanel, BorderLayout.NORTH);
-
         JPanel rightPanel = new JPanel();
         rightPanel.setLayout(new BoxLayout(rightPanel, BoxLayout.Y_AXIS));
         rightPanel.setBorder(BorderFactory.createTitledBorder("Options"));
-
         JButton searchButton = new JButton("Search Shoes");
         searchButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        searchButton.addActionListener(e -> showSearchPanel());
-
+        searchButton.addActionListener(l -> showSearchPanel());
         JButton addButton = new JButton("Add Shoe");
         addButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        addButton.addActionListener(e -> showAddShoePanel());
-
+        addButton.addActionListener(l -> showAddShoePanel());
         JButton manageStockButton = new JButton("Manage Stock / Sold Out");
         manageStockButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        manageStockButton.addActionListener(e -> showStockManagePanel());
-
+        manageStockButton.addActionListener(l -> showStockManagePanel());
         JButton filterCategoryButton = new JButton("Filter by Category");
         filterCategoryButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        filterCategoryButton.addActionListener(e -> showCategoryFilterPanel());
-
+        filterCategoryButton.addActionListener(l -> showCategoryFilterPanel());
         JButton viewAllButton = new JButton("View All Shoes (by Aisle)");
         viewAllButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        viewAllButton.addActionListener(e -> showViewAllPanel());
-
-        rightPanel.add(Box.createVerticalStrut(10));
+        viewAllButton.addActionListener(l -> showViewAllPanel());
+        rightPanel.add(Box.createVerticalStrut(70));
         rightPanel.add(searchButton);
         rightPanel.add(Box.createVerticalStrut(10));
+        rightPanel.add(Box.createHorizontalStrut(10));   
         rightPanel.add(addButton);
         rightPanel.add(Box.createVerticalStrut(10));
+        rightPanel.add(Box.createHorizontalStrut(10));
         rightPanel.add(manageStockButton);
         rightPanel.add(Box.createVerticalStrut(10));
+        rightPanel.add(Box.createHorizontalStrut(10));
         rightPanel.add(filterCategoryButton);
         rightPanel.add(Box.createVerticalStrut(10));
+        rightPanel.add(Box.createHorizontalStrut(10));
         rightPanel.add(viewAllButton);
         rightPanel.add(Box.createVerticalGlue());
-
         add(rightPanel, BorderLayout.EAST);
-
         mainContentPanel = new JPanel(new BorderLayout());
         mainContentPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         showWelcomePanel();
-
         add(mainContentPanel, BorderLayout.CENTER);
     }
 
+    // EFFECTS: when user selects the options, replaces main content panel with given one.
     private void setMainContentPanel(JPanel panel) {
         mainContentPanel.removeAll();
         mainContentPanel.add(panel, BorderLayout.CENTER);
@@ -125,6 +113,7 @@ public class ShoeGUI extends JFrame {
         mainContentPanel.repaint();
     }
 
+    // EFFECTS: initial panel with text.
     private void showWelcomePanel() {
         JPanel panel = new JPanel(new BorderLayout());
         JLabel label = new JLabel(
@@ -136,23 +125,25 @@ public class ShoeGUI extends JFrame {
         setMainContentPanel(panel);
     }
 
+    // EFFECTS: replace Main content panel for search
     private void showSearchPanel() {
         JPanel panel = new SearchPanel(inventory);
         setMainContentPanel(panel);
     }
 
+    // EFFECTS: replace Main content panel for addShoe
     private void showAddShoePanel() {
         JPanel panel = new AddShoePanel(inventory);
         setMainContentPanel(panel);
     }
 
+    // EFFECTS: replace Main content panel for addStock
     private void showStockManagePanel() {
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.add(new JLabel("Manage Stock / Sold Out panel.", SwingConstants.CENTER),
-                BorderLayout.CENTER);
+        JPanel panel = new StockPanel(inventory);
         setMainContentPanel(panel);
     }
 
+    // EFFECTS: replace Main content panel for Category Filter
     private void showCategoryFilterPanel() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.add(new JLabel("Filter by Category panel.", SwingConstants.CENTER),
@@ -160,6 +151,7 @@ public class ShoeGUI extends JFrame {
         setMainContentPanel(panel);
     }
 
+    // EFFECTS: replace Main content panel for View all.
     private void showViewAllPanel() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.add(new JLabel("View All Shoes (by Aisle) panel.", SwingConstants.CENTER),
@@ -167,6 +159,7 @@ public class ShoeGUI extends JFrame {
         setMainContentPanel(panel);
     }
 
+    // EFFECTS: message when user wants to open with save file
     private void askLoadOnStart() {
         int result = JOptionPane.showConfirmDialog(
                 this,
@@ -180,6 +173,7 @@ public class ShoeGUI extends JFrame {
         }
     }
 
+    // EFFECTS: message when user wants to close saving file
     private void handleExit() {
         int result = JOptionPane.showConfirmDialog(
                 this,
@@ -200,6 +194,7 @@ public class ShoeGUI extends JFrame {
         System.exit(0);
     }
 
+    // EFFECTS: loading the inventory
     private void loadInventory() {
         try {
             inventory = jsonReader.read();
@@ -215,6 +210,7 @@ public class ShoeGUI extends JFrame {
         }
     }
 
+    // EFFECTS: save the Inventory
     private void saveInventory() {
         try {
             jsonWriter.open();
@@ -231,6 +227,7 @@ public class ShoeGUI extends JFrame {
                     JOptionPane.ERROR_MESSAGE);
         }
     }
+    
     public Inventory getInventory() {
         return inventory;
     }
