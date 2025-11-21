@@ -95,15 +95,20 @@ public class ViewAllPanel extends JPanel {
         detailArea.setText("");
 
         String selectedAisle = aisleList.getSelectedValue();
-        if (selectedAisle == null) return;
+        if (selectedAisle == null) {
+            return;
+        }
 
         List<Shoe> shoes = aisleMap.get(selectedAisle);
-        if (shoes == null) return;
+        if (shoes == null) {
+            return;
+        }
 
         for (Shoe s : shoes) {
             shoeModel.addElement(formatShort(s));
         }
     }
+
     private void initDetailAndGraphPanel() {
 
         detailArea = new JTextArea();
@@ -143,34 +148,40 @@ public class ViewAllPanel extends JPanel {
 
     private void showDetail() {
         String selected = shoeList.getSelectedValue();
-        if (selected == null) return;
+        if (selected == null) {
+            return;
+        }
 
         String shoeName = selected.split("\\|")[0].trim();
 
         List<Shoe> candidates = inventory.searchByName(shoeName);
-        if (candidates.isEmpty()) return;
+        if (candidates.isEmpty()) {
+            return;
+        }
 
         Shoe target = null;
         for (Shoe s : candidates) {
-            if (selected.contains("size " + s.getShoeSize()) &&
-                selected.contains(s.getShoeColor())) {
+            if (selected.contains("size " + s.getShoeSize()) 
+                    && selected.contains(s.getShoeColor())) {
                 target = s;
                 break;
             }
         }
 
-        if (target == null) return;
+        if (target == null) {
+            return;
+        }
 
         String categoryName = findCategoryName(target);
 
         detailArea.setText(
-                "Name      : " + target.getShoeName() + "\n" +
-                "Size      : " + target.getShoeSize() + "\n" +
-                "Color     : " + target.getShoeColor() + "\n" +
-                "Quantity  : " + target.getShoeQuantity() + "\n" +
-                "Location  : " + target.getShoeLocation() + "\n" +
-                "Category  : " + categoryName + "\n" +
-                "Sold Out  : " + (target.isSoldOut() ? "YES" : "NO")
+                "Name      : " + target.getShoeName() + "\n"
+                + "Size      : " + target.getShoeSize() + "\n"
+                + "Color     : " + target.getShoeColor() + "\n"
+                + "Quantity  : " + target.getShoeQuantity() + "\n"
+                + "Location  : " + target.getShoeLocation() + "\n"
+                + "Category  : " + categoryName + "\n"
+                + "Sold Out  : " + (target.isSoldOut() ? "YES" : "NO")
         );
         graphPanel.repaint();
     }
