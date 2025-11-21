@@ -81,10 +81,14 @@ public class CategoryPanel extends JPanel {
         detailArea.setText("");
 
         String selectedCategory = categoryList.getSelectedValue();
-        if (selectedCategory == null) return;
+        if (selectedCategory == null) {
+            return;
+        }
 
         Category cat = inventory.findCategory(selectedCategory);
-        if (cat == null) return;
+        if (cat == null) {
+            return;
+        }
 
         for (String shoeName : cat.getShoes()) {
             List<Shoe> shoes = inventory.searchByName(shoeName);
