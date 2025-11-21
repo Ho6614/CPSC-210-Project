@@ -22,7 +22,7 @@ public class ViewAllPanel extends JPanel {
     private JList<String> shoeList;
 
     private JTextArea detailArea;
-
+    private StockGraphPanel graphPanel;
     private Map<String, List<Shoe>> aisleMap;
 
     public ViewAllPanel(Inventory inventory) {
@@ -36,6 +36,7 @@ public class ViewAllPanel extends JPanel {
         initAisleList();
         initShoeList();
         initDetailArea();
+        initDetailAndGraphPanel();
     }
 
     private void buildAisleMap() {
@@ -103,6 +104,24 @@ public class ViewAllPanel extends JPanel {
             shoeModel.addElement(formatShort(s));
         }
     }
+    private void initDetailAndGraphPanel() {
+
+        detailArea = new JTextArea();
+        detailArea.setEditable(false);
+        detailArea.setFont(new Font("Monospaced", Font.PLAIN, 14));
+        JScrollPane detailScroll = new JScrollPane(detailArea);
+        detailScroll.setBorder(BorderFactory.createTitledBorder("Details"));
+        detailScroll.setPreferredSize(new Dimension(300, 200));
+
+        graphPanel = new StockGraphPanel(inventory);
+        graphPanel.setPreferredSize(new Dimension(300, 300));
+
+        JPanel rightPanel = new JPanel(new BorderLayout());
+        rightPanel.add(detailScroll, BorderLayout.NORTH);
+        rightPanel.add(graphPanel, BorderLayout.CENTER);
+
+        add(rightPanel, BorderLayout.EAST);
+    }
 
     private void initDetailArea() {
         detailArea = new JTextArea();
@@ -153,8 +172,9 @@ public class ViewAllPanel extends JPanel {
                 "Category  : " + categoryName + "\n" +
                 "Sold Out  : " + (target.isSoldOut() ? "YES" : "NO")
         );
+        graphPanel.repaint();
     }
-    
+
     private String findCategoryName(Shoe shoe) {
         for (String catName : inventory.getAllCategoryNames()) {
             Category c = inventory.findCategory(catName);
