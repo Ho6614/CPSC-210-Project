@@ -6,6 +6,7 @@ import ui.GUIpanels.SearchPanel;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 import ui.GUIpanels.SearchPanel;
+import ui.GUIpanels.AddShoePanel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -141,9 +142,7 @@ public class ShoeGUI extends JFrame {
     }
 
     private void showAddShoePanel() {
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.add(new JLabel("Add Shoe panel.", SwingConstants.CENTER),
-                BorderLayout.CENTER);
+        JPanel panel = new AddShoePanel(inventory);
         setMainContentPanel(panel);
     }
 
