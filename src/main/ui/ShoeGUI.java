@@ -4,11 +4,11 @@ import model.Inventory;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import persistence.JsonReader;
 import persistence.JsonWriter;
-import ui.guiPanel.AddShoePanel;
-import ui.guiPanel.CategoryPanel;
-import ui.guiPanel.SearchPanel;
-import ui.guiPanel.StockPanel;
-import ui.guiPanel.ViewAllPanel;
+import ui.guipanel.AddShoePanel;
+import ui.guipanel.CategoryPanel;
+import ui.guipanel.SearchPanel;
+import ui.guipanel.StockPanel;
+import ui.guipanel.ViewAllPanel;
 
 import javax.swing.*;
 import java.awt.*;
