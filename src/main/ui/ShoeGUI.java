@@ -7,7 +7,9 @@ import persistence.JsonReader;
 import persistence.JsonWriter;
 import ui.GUIpanels.SearchPanel;
 import ui.GUIpanels.AddShoePanel;
+import ui.GUIpanels.CategoryPanel;
 import ui.GUIpanels.StockPanel;
+import ui.GUIpanels.ViewAllPanel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -145,17 +147,13 @@ public class ShoeGUI extends JFrame {
 
     // EFFECTS: replace Main content panel for Category Filter
     private void showCategoryFilterPanel() {
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.add(new JLabel("Filter by Category panel.", SwingConstants.CENTER),
-                BorderLayout.CENTER);
+        JPanel panel = new CategoryPanel(inventory);
         setMainContentPanel(panel);
     }
 
     // EFFECTS: replace Main content panel for View all.
     private void showViewAllPanel() {
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.add(new JLabel("View All Shoes (by Aisle) panel.", SwingConstants.CENTER),
-                BorderLayout.CENTER);
+        JPanel panel = new ViewAllPanel(inventory);
         setMainContentPanel(panel);
     }
 
@@ -227,7 +225,7 @@ public class ShoeGUI extends JFrame {
                     JOptionPane.ERROR_MESSAGE);
         }
     }
-    
+
     public Inventory getInventory() {
         return inventory;
     }
