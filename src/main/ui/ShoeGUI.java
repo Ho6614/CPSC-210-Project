@@ -118,8 +118,8 @@ public class ShoeGUI extends JFrame {
     private void showWelcomePanel() {
         JPanel panel = new JPanel(new BorderLayout());
         JLabel label = new JLabel(
-                "<html><h2>Welcome to Shoe Inventory Manager</h2>" +
-                        "<p>Select an action from the right to get started.</p></html>",
+                "<html><h2>Welcome to Shoe Inventory Manager</h2>"
+                        + "<p>Select an action from the right to get started.</p></html>",
                 SwingConstants.CENTER
         );
         panel.add(label, BorderLayout.CENTER);
