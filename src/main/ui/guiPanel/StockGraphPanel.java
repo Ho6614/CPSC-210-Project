@@ -25,14 +25,11 @@ public class StockGraphPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-
         List<String> categories = inventory.getAllCategoryNames();
         if (categories.isEmpty()) {
             g.drawString("No data to display.", 20, 20);
             return;
         }
-
-        // Category → total quantity 계산
         Map<String, Integer> totals = new HashMap<>();
         int maxQty = 0;
 
@@ -52,8 +49,6 @@ public class StockGraphPanel extends JPanel {
             totals.put(cat, sum);
             maxQty = Math.max(maxQty, sum);
         }
-
-        // 그래프 그리기
         int width = getWidth();
         int height = getHeight() - 50;
 
@@ -65,18 +60,14 @@ public class StockGraphPanel extends JPanel {
             int qty = totals.get(cat);
             int barHeight = (int) ((double) qty / maxQty * (height - 40));
 
-            // Bar
             g.setColor(Color.BLUE);
             g.fillRect(x, baseY - barHeight, barWidth, barHeight);
 
-            // Border
             g.setColor(Color.BLACK);
             g.drawRect(x, baseY - barHeight, barWidth, barHeight);
 
-            // Category label
             g.drawString(cat, x, baseY + 15);
 
-            // Quantity label
             g.drawString(String.valueOf(qty), x, baseY - barHeight - 5);
 
             x += barWidth * 2;
