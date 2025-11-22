@@ -9,6 +9,14 @@
             "shoes": ["AirMax 47"]
         },
         {
+            "name": "Vaporfly",
+            "shoes": ["Vaporfly 4"]
+        },
+        {
+            "name": "Air Force",
+            "shoes": ["Air Force 1 '07"]
+        },
+        {
             "name": "AirMax",
             "shoes": ["AirMax 5"]
         }
@@ -31,6 +39,24 @@
             "isSoldOut": false,
             "location": "Aisel 1",
             "category": "Airmax"
+        },
+        {
+            "quantity": 3,
+            "size": 260,
+            "color": "Red",
+            "name": "Vaporfly 4",
+            "isSoldOut": false,
+            "location": "Aisle 3",
+            "category": "Vaporfly"
+        },
+        {
+            "quantity": 5,
+            "size": 270,
+            "color": "White",
+            "name": "Air Force 1 '07",
+            "isSoldOut": false,
+            "location": "Aisle 2",
+            "category": "Air Force"
         }
     ]
 }

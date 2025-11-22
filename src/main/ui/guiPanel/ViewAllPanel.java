@@ -10,7 +10,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.HashMap;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 public class ViewAllPanel extends JPanel {
 
     private Inventory inventory;
@@ -146,6 +148,7 @@ public class ViewAllPanel extends JPanel {
                 + " | " + s.getShoeColor();
     }
 
+    //@SuppressWarnings("methodlength")
     private void showDetail() {
         String selected = shoeList.getSelectedValue();
         if (selected == null) {

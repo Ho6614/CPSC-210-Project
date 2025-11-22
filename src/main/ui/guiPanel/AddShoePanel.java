@@ -5,6 +5,9 @@ import model.Inventory;
 import javax.swing.*;
 import java.awt.*;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+@ExcludeFromJacocoGeneratedReport
 public class AddShoePanel extends JPanel {
 
     private Inventory inventory;
@@ -70,33 +73,54 @@ public class AddShoePanel extends JPanel {
 
     private void handleAdd() {
         try {
-            String name = nameField.getText().trim();
-            String color = colorField.getText().trim();
-            String location = locationField.getText().trim();
-            String category = categoryField.getText().trim();
-            if (name.isEmpty() || color.isEmpty() || location.isEmpty() || category.isEmpty()) {
-                throw new IllegalArgumentException("All fields must be non-empty.");
-            }
-            int size = Integer.parseInt(sizeField.getText().trim());
-            int quantity = Integer.parseInt(quantityField.getText().trim());
-            inventory.addShoe(name, size, color, quantity, location, category);
-            JOptionPane.showMessageDialog(this,
-                    "Shoe added or updated successfully.",
-                    "Success",
-                    JOptionPane.INFORMATION_MESSAGE);
+            validateTextFields();
+            int size = parseInt(sizeField, "Size");
+            int quantity = parseInt(quantityField, "Quantity");
+
+            inventory.addShoe(
+                    nameField.getText().trim(),
+                    size,
+                    colorField.getText().trim(),
+                    quantity,
+                    locationField.getText().trim(),
+                    categoryField.getText().trim()
+            );
+
+            showSuccess();
             clearFields();
+
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this,
-                    "Size and Quantity must be integers.",
-                    "Input Error",
-                    JOptionPane.ERROR_MESSAGE);
+            showError("Size and Quantity must be integers.");
         } catch (IllegalArgumentException ex) {
-            JOptionPane.showMessageDialog(this,
-                    ex.getMessage(),
-                    "Input Error",
-                    JOptionPane.ERROR_MESSAGE);
+            showError(ex.getMessage());
         }
     }
+
+    private void validateTextFields() {
+        if (nameField.getText().trim().isEmpty()
+                || colorField.getText().trim().isEmpty()
+                || locationField.getText().trim().isEmpty()
+                || categoryField.getText().trim().isEmpty()) {
+            throw new IllegalArgumentException("All fields must be non-empty.");
+        }
+    }
+
+    private int parseInt(JTextField field, String label) {
+        return Integer.parseInt(field.getText().trim());
+    }
+
+    private void showSuccess() {
+        JOptionPane.showMessageDialog(this,
+                "Shoe added or updated successfully.",
+                "Success",
+                JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private void showError(String msg) {
+        JOptionPane.showMessageDialog(this, msg,
+                "Input Error", JOptionPane.ERROR_MESSAGE);
+    }
+
 
     private void clearFields() {
         nameField.setText("");

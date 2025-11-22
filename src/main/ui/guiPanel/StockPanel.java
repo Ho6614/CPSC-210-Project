@@ -7,7 +7,9 @@ import model.Category;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 public class StockPanel extends JPanel {
 
     private Inventory inventory;
@@ -66,6 +68,7 @@ public class StockPanel extends JPanel {
         return panel;
     }
 
+    //@SuppressWarnings("methodlength")
     private void handleSale() {
         try {
             String name = nameField.getText().trim();
@@ -146,7 +149,6 @@ public class StockPanel extends JPanel {
                     "Sold Out", JOptionPane.INFORMATION_MESSAGE);
 
         } else {
-            // 수량만 0으로 유지 & soldOut 플래그만 true
             shoe.setQuantity(0);
             shoe.setSoldOut(true);
 
@@ -156,6 +158,7 @@ public class StockPanel extends JPanel {
         }
     }
 
+    //@SuppressWarnings("methodlength")
     private void handleForceSoldOut() {
         try {
             String name = nameField.getText().trim();
