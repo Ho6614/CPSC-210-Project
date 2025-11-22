@@ -68,66 +68,64 @@ public class StockPanel extends JPanel {
         return panel;
     }
 
-    //@SuppressWarnings("methodlength")
     private void handleSale() {
         try {
-            String name = nameField.getText().trim();
-            String color = colorField.getText().trim();
-
-            if (name.isEmpty() || color.isEmpty()) {
-                throw new IllegalArgumentException("Name and Color cannot be empty.");
-            }
-
-            int size = Integer.parseInt(sizeField.getText().trim());
-            int removeQty = Integer.parseInt(removeQtyField.getText().trim());
-
-            List<Shoe> found = inventory.searchByName(name);
-
-            if (found.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Shoe not found.", "Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-
-            Shoe target = null;
-            for (Shoe s : found) {
-                if (s.getShoeSize() == size && s.getShoeColor().equals(color)) {
-                    target = s;
-                    break;
-                }
-            }
-
+            Shoe target = findTargetShoe();
             if (target == null) {
-                JOptionPane.showMessageDialog(this,
-                        "No shoe matches size and color.",
-                        "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
+            int removeQty = Integer.parseInt(removeQtyField.getText().trim());
             int newQty = target.getShoeQuantity() - removeQty;
 
-            if (newQty > 0) {
-                target.setQuantity(newQty);
-                JOptionPane.showMessageDialog(this,
-                        "Sale applied. New quantity: " + newQty,
-                        "Success", JOptionPane.INFORMATION_MESSAGE);
-            } else if (newQty == 0) {
-                askSoldOut(target);
-            } else {
-                JOptionPane.showMessageDialog(this,
-                        "Quantity cannot go negative.",
-                        "Error", JOptionPane.ERROR_MESSAGE);
-            }
+            processNewQuantity(target, newQty);
 
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Size and Quantity must be integers.",
-                    "Input Error", JOptionPane.ERROR_MESSAGE);
+            showError("Size and Quantity must be integers.");
         } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this,
-                    e.getMessage(),
-                    "Input Error", JOptionPane.ERROR_MESSAGE);
+            showError(e.getMessage());
         }
     }
+
+    private Shoe findTargetShoe() {
+        String name = nameField.getText().trim();
+        String color = colorField.getText().trim();
+
+        if (name.isEmpty() || color.isEmpty()) {
+            throw new IllegalArgumentException("Name and Color cannot be empty.");
+        }
+
+        int size = Integer.parseInt(sizeField.getText().trim());
+        List<Shoe> found = inventory.searchByName(name);
+
+        if (found.isEmpty()) {
+            showError("Shoe not found.");
+            return null;
+        }
+
+        return findExactMatch(found, size, color);
+    }
+
+    private void processNewQuantity(Shoe target, int newQty) {
+        if (newQty > 0) {
+            target.setQuantity(newQty);
+            showInfo("Sale applied. New quantity: " + newQty);
+        } else if (newQty == 0) {
+            askSoldOut(target);
+        } else {
+            showError("Quantity cannot go negative.");
+        }
+    }
+
+    private void showError(String msg) {
+        JOptionPane.showMessageDialog(this, msg, "Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    private void showInfo(String msg) {
+        JOptionPane.showMessageDialog(this, msg, "Success", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+
 
     private void askSoldOut(Shoe shoe) {
 
@@ -158,68 +156,70 @@ public class StockPanel extends JPanel {
         }
     }
 
-    //@SuppressWarnings("methodlength")
     private void handleForceSoldOut() {
         try {
-            String name = nameField.getText().trim();
-            String color = colorField.getText().trim();
-
-            if (name.isEmpty() || color.isEmpty()) {
-                throw new IllegalArgumentException("Name and Color cannot be empty.");
-            }
-
-            int size = Integer.parseInt(sizeField.getText().trim());
-
-            List<Shoe> found = inventory.searchByName(name);
-
-            if (found.isEmpty()) {
-                JOptionPane.showMessageDialog(this,
-                        "Shoe not found.", "Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-
-            Shoe target = null;
-            for (Shoe s : found) {
-                if (s.getShoeSize() == size && s.getShoeColor().equals(color)) {
-                    target = s;
-                    break;
-                }
-            }
-
+            Shoe target = findTargetShoeForce();
             if (target == null) {
-                JOptionPane.showMessageDialog(this,
-                        "No shoe matches size and color.",
-                        "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
-            int confirm = JOptionPane.showConfirmDialog(
-                    this,
-                    "Really mark as Sold Out and remove?",
-                    "Confirm",
-                    JOptionPane.YES_NO_OPTION
-            );
-
-            if (confirm == JOptionPane.YES_OPTION) {
-
-                inventory.removeShoe(target.getShoeName(),
-                        target.getShoeSize(),
-                        target.getShoeColor(),
-                        target.getShoeLocation());
-
-                JOptionPane.showMessageDialog(this,
-                        "Shoe forcefully marked as Sold Out and removed.",
-                        "Success", JOptionPane.INFORMATION_MESSAGE);
+            if (confirmForceSoldOut()) {
+                removeShoe(target);
+                showInfo("Shoe forcefully marked as Sold Out and removed.");
             }
 
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Size must be an integer.",
-                    "Input Error", JOptionPane.ERROR_MESSAGE);
+            showError("Size must be an integer.");
         } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this,
-                    e.getMessage(),
-                    "Input Error", JOptionPane.ERROR_MESSAGE);
+            showError(e.getMessage());
         }
+    }
+    
+    private Shoe findTargetShoeForce() {
+        String name = nameField.getText().trim();
+        String color = colorField.getText().trim();
+
+        if (name.isEmpty() || color.isEmpty()) {
+            throw new IllegalArgumentException("Name and Color cannot be empty.");
+        }
+
+        int size = Integer.parseInt(sizeField.getText().trim());
+        List<Shoe> found = inventory.searchByName(name);
+
+        if (found.isEmpty()) {
+            showError("Shoe not found.");
+            return null;
+        }
+
+        return findExactMatch(found, size, color);
+    }
+
+    private Shoe findExactMatch(List<Shoe> list, int size, String color) {
+        for (Shoe s : list) {
+            if (s.getShoeSize() == size && s.getShoeColor().equals(color)) {
+                return s;
+            }
+        }
+        showError("No shoe matches size and color.");
+        return null;
+    }
+
+    private boolean confirmForceSoldOut() {
+        int confirm = JOptionPane.showConfirmDialog(
+                this,
+                "Really mark as Sold Out and remove?",
+                "Confirm",
+                JOptionPane.YES_NO_OPTION
+        );
+        return confirm == JOptionPane.YES_OPTION;
+    }
+
+    private void removeShoe(Shoe target) {
+        inventory.removeShoe(
+                target.getShoeName(),
+                target.getShoeSize(),
+                target.getShoeColor(),
+                target.getShoeLocation()
+        );
     }
 }
