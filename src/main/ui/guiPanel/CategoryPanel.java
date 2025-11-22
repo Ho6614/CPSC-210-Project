@@ -7,7 +7,9 @@ import model.Category;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 public class CategoryPanel extends JPanel {
 
     private Inventory inventory;
@@ -118,36 +120,37 @@ public class CategoryPanel extends JPanel {
 
     private void showDetail() {
         String selected = shoeList.getSelectedValue();
-        if (selected == null) return;
-
+        if (selected == null) {
+            return;
+        }
         String shoeName = selected.split("\\|")[0].trim();
 
         List<Shoe> result = inventory.searchByName(shoeName);
-        if (result.isEmpty()) return;
-
-        // 동일 이름이라도 size/color 다를 수 있으니 선택 항목에 따라 정확히 찾기
+        if (result.isEmpty()) {
+            return;
+        }
         Shoe target = null;
         for (Shoe s : result) {
-            if (selected.contains("size " + s.getShoeSize()) &&
-                selected.contains(s.getShoeColor()))
-            {
+            if (selected.contains("size " + s.getShoeSize()) 
+                    && selected.contains(s.getShoeColor())) {
                 target = s;
                 break;
             }
         }
-
-        if (target == null) return;
+        if (target == null) {
+            return;
+        }
 
         String categoryName = findCategoryName(target);
 
         detailArea.setText(
-                "Name      : " + target.getShoeName() + "\n" +
-                "Size      : " + target.getShoeSize() + "\n" +
-                "Color     : " + target.getShoeColor() + "\n" +
-                "Quantity  : " + target.getShoeQuantity() + "\n" +
-                "Location  : " + target.getShoeLocation() + "\n" +
-                "Category  : " + categoryName + "\n" +
-                "Sold Out  : " + (target.isSoldOut() ? "YES" : "NO")
+                "Name      : " + target.getShoeName() + "\n"
+                + "Size      : " + target.getShoeSize() + "\n"
+                + "Color     : " + target.getShoeColor() + "\n"
+                + "Quantity  : " + target.getShoeQuantity() + "\n"
+                + "Location  : " + target.getShoeLocation() + "\n"
+                + "Category  : " + categoryName + "\n"
+                + "Sold Out  : " + (target.isSoldOut() ? "YES" : "NO")
         );
     }
 
