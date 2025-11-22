@@ -11,7 +11,9 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.ArrayList;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 public class StockGraphPanel extends JPanel {
 
     private Inventory inventory;
@@ -22,6 +24,7 @@ public class StockGraphPanel extends JPanel {
         setBorder(BorderFactory.createTitledBorder("Total Stock by Category"));
     }
 
+    //@SuppressWarnings("methodlength")
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
