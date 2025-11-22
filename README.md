@@ -17,15 +17,27 @@ actually be used in a store. In addition, I find it interesting that this servic
 - As a user, they can load the saved inventory state and categories from file to resume their previous session
 
 ## Instruction for End User
-- User can view the panel that displays the shoes (X) that have already been added to the Aisle(Y) by "View All Shoes".
-Shoes are displayed grouped by their Aisle, and selecting an aisle shows all Shoes added to Aisle.
-- User can generate the first required action related to the user story “adding multiple Shoes to a Inventory” by
-clicking “Add Shoe” on the right side.
-- User can search shoes displaying with a subset of Shoes filtered by name
-- User can manage the stock or sold out showing shoes whose stock is reduced or marked sold-out
-- User can filter by category displaying shoes belonging to selected Inventory.
-- User can save the data by 
-Selecting File -> Save with exiting
-- User can load the data by
-Selecting File -> Load with choosing in first start.
-- User can use visual component in View All Shoes with the graph depending on the amount of shoes in each aisle.
+
+- You can view the panel that displays the Xs that have already been added to the Y by
+selecting “View All Shoes (by Aisle)” on the right side.
+Shoes (X) are displayed grouped under their Aisle (Y), and selecting an aisle shows all shoes added to that aisle.
+
+- You can generate the first required action related to the user story “adding multiple Xs to a Y” by
+clicking “Add Shoe”.
+This allows you to enter shoe information and assign the shoe (X) to a category/aisle (Y).
+
+- You can generate the second required action related to the user story “adding multiple Xs to a Y” by
+clicking “Filter by Category”.
+This displays all categories (Y), and selecting one shows the subset of shoes (Xs) that belong to that category.
+
+- You can locate my visual component by
+opening “View All Shoes (by Aisle)”, where a bar graph on the right side shows total stock for each aisle.
+
+- You can save the state of my application by
+clicking “Yes” when the program asks
+“Save data before exiting?”
+This pop-up appears automatically when closing the application.
+
+- You can reload the state of my application by
+clicking “Yes” when the program starts and asks
+“Do you want to load existing data from saved file?”
