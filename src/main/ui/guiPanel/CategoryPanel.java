@@ -123,24 +123,33 @@ public class CategoryPanel extends JPanel {
         if (selected == null) {
             return;
         }
-        String shoeName = selected.split("\\|")[0].trim();
 
-        List<Shoe> result = inventory.searchByName(shoeName);
-        if (result.isEmpty()) {
-            return;
-        }
-        Shoe target = null;
-        for (Shoe s : result) {
-            if (selected.contains("size " + s.getShoeSize()) 
-                    && selected.contains(s.getShoeColor())) {
-                target = s;
-                break;
-            }
-        }
+        Shoe target = findSelectedShoe(selected);
         if (target == null) {
             return;
         }
 
+        updateDetailArea(target);
+    }
+
+    private Shoe findSelectedShoe(String selected) {
+        String shoeName = selected.split("\\|")[0].trim();
+
+        List<Shoe> candidates = inventory.searchByName(shoeName);
+        if (candidates.isEmpty()) {
+            return null;
+        }
+
+        for (Shoe s : candidates) {
+            if (selected.contains("size " + s.getShoeSize())
+                    && selected.contains(s.getShoeColor())) {
+                return s;
+            }
+        }
+        return null;
+    }
+
+    private void updateDetailArea(Shoe target) {
         String categoryName = findCategoryName(target);
 
         detailArea.setText(
@@ -153,6 +162,7 @@ public class CategoryPanel extends JPanel {
                 + "Sold Out  : " + (target.isSoldOut() ? "YES" : "NO")
         );
     }
+
 
     private String findCategoryName(Shoe shoe) {
         for (String catName : inventory.getAllCategoryNames()) {
