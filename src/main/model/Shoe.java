@@ -9,7 +9,7 @@ public class Shoe {
     private int quantity;
     private String location;
     private boolean isSoldOut;
-
+    
     // EFFECTS : shoe has the information of name, size, color, quantity and location
     // REQUIRES : name, color, location are non-empty strings, size and quantity > 0 
     // and isSoldOut is false when quantity > 0
