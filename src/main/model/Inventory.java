@@ -6,6 +6,8 @@ import java.util.Iterator;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import persistence.Writable;
+import model.Event;
+import model.EventLog;
 
 
 // Main logic class that manages the shoe inventory.
@@ -41,9 +43,11 @@ public class Inventory implements Writable {
     public void addShoe(String name, int size, String color, int quantity, String location, String categoryName) {
         if (existCheck(name, size, color)) {
             addStock(name,size,color,quantity);
+            EventLog.getInstance().logEvent(new Event("Increase stock of " + name));
         } else {
             Shoe newShoe = new Shoe(name, size, color, quantity, location, false);
             shoes.add(newShoe);
+            EventLog.getInstance().logEvent(new Event("Add new Shoes" + name));
         }
 
         Category category = findCategory(categoryName);
@@ -52,9 +56,6 @@ public class Inventory implements Writable {
             addCategory(category);
         }
         category.insertShoe(name);
-
-
-
     }
 
     //REQUIRES : name and color are non-empty strings and size and quantity > 0
@@ -67,6 +68,7 @@ public class Inventory implements Writable {
                     && shoe.getShoeSize() == size 
                     && shoe.getShoeColor().equals(color)) {
                 shoe.setQuantity(shoe.getShoeQuantity() + quantity);
+                EventLog.getInstance().logEvent(new Event("Stock increased : " + name + " : + " + quantity));
                 if (shoe.isSoldOut() && shoe.getShoeQuantity() > 0) {
                     shoe.setSoldOut(false);
                 }
@@ -89,6 +91,7 @@ public class Inventory implements Writable {
                     && shoe.getShoeLocation().equals(location)) {
                 shoe.markSoldOut();
                 iterator.remove();
+                EventLog.getInstance().logEvent(new Event("Removed shoe (Sold Out) " + name));
                 return;
             }
         }
@@ -106,10 +109,9 @@ public class Inventory implements Writable {
             if (shoe.getShoeName().equals(name)
                     && shoe.getShoeSize() == size
                     && shoe.getShoeColor().equals(color)) {
-
                 found = true;
                 int newQuantity = shoe.getShoeQuantity() - quantity;
-
+                EventLog.getInstance().logEvent(new Event("Stock decreased : " + name + " - " + quantity));
                 if (newQuantity > 0) {
                     shoe.setQuantity(newQuantity);
                 } else if (newQuantity == 0) {
@@ -186,6 +188,7 @@ public class Inventory implements Writable {
         }
         if (!exists) {
             categories.add(category);
+            EventLog.getInstance().logEvent(new Event("Category created : " + category.getName()));
         }
     }
 
@@ -200,15 +203,14 @@ public class Inventory implements Writable {
 
     // EFFECTS: returns this inventory as a JSON object
     @Override
-
-        public JSONObject toJson() {
+    public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("shoes", shoesToJson());
         json.put("categories", categoriesToJson());
         return json;
     }
 
-// EFFECTS: returns shoes in this inventory as a JSON array
+    // EFFECTS: returns shoes in this inventory as a JSON array
     private JSONArray shoesToJson() {
         JSONArray jsonArray = new JSONArray();
 
