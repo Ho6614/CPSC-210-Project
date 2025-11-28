@@ -189,7 +189,7 @@ public class ShoeGUI extends JFrame {
             saveInventory();
         }
 
-        for (Event e : EventLog.getInstance()){
+        for (Event e : EventLog.getInstance()) {
             System.out.println(e.toString());
         }
         dispose();
