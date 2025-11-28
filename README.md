@@ -41,3 +41,15 @@ This pop-up appears automatically when closing the application.
 - You can reload the state of my application by
 clicking “Yes” when the program starts and asks
 “Do you want to load existing data from saved file?”
+
+## "Phase 4: Task 2" 
+
+Add new ShoesAir Force 1 '07
+Fri Nov 28 04:47:05 PST 2025
+Category created : Air Force
+Fri Nov 28 04:47:05 PST 2025
+Add new ShoesJordan 47
+Fri Nov 28 04:47:05 PST 2025
+Category created : AirMax
+Fri Nov 28 04:47:49 PST 2025
+Add new ShoesJordan 47
