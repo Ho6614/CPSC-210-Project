@@ -53,3 +53,12 @@ Fri Nov 28 04:47:05 PST 2025
 Category created : AirMax
 Fri Nov 28 04:47:49 PST 2025
 Add new ShoesJordan 47
+
+## "Phase 4: Task 3"
+
+If I had more time to work on this project, I would refactor the Inventory class because it currently contains too many responsibilities — shoe management, category management, event handling, and JSON serialization. 
+I would introduce a dedicated CategoryManager class and restructure the design so that category-related logic is no longer tightly coupled to Inventory. 
+I would also explore using an inheritance relationship between CategoryManager and Category to create a cleaner, more extensible hierarchy.
+
+In addition, several GUI components contain methods that are longer and more complex than necessary. 
+With more time, I would refactor these methods into smaller, more focused units to improve readability and make the GUI code more intuitive and maintainable.
