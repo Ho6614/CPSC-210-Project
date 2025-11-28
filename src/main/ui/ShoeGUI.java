@@ -8,6 +8,8 @@ import ui.guipanel.CategoryPanel;
 import ui.guipanel.SearchPanel;
 import ui.guipanel.StockPanel;
 import ui.guipanel.ViewAllPanel;
+import model.Event;
+import model.EventLog;
 
 import javax.swing.*;
 import java.awt.*;
@@ -187,6 +189,9 @@ public class ShoeGUI extends JFrame {
             saveInventory();
         }
 
+        for (Event e : EventLog.getInstance()){
+            System.out.println(e.toString());
+        }
         dispose();
         System.exit(0);
     }
